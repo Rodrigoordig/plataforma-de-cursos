@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma de Cursos</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#" aria-label="Plataforma de Cursos">
+      <span class="marca-simbolo"></span>
+      <span>PLATAFORMA<span class="marca-destaque">+</span></span>
+      <small class="marca-subtitulo">CURSOS DE TECNOLOGIA</small>
+    </a>
+
+    <nav class="menu" aria-label="Menu principal">
+      <a class="ativo" href="#" id="aba-home"> HOME</a>
+      <a href="#" id="aba-cursos">CURSOS</a>
+      <a href="#" id="aba-cadastro">CADASTRE-SE</a>
+      <a href="#" id="aba-informacoes">INFORMAÇÕES</a>
+    </nav>
+
+    <div class="acoes-conta"><button class="botao-acesso" id="abrir-login" type="button">Entrar</button><button class="botao-sair" id="sair-conta" type="button" hidden>Sair</button></div>
+  </header>
+
+  <main>
+    <section class="banner view ativa" id="home">
+      <div class="banner-texto">
+        <p class="chamada">Seu conhecimento<br>não para de evoluir.</p>
+        <h1 id="titulo">Aprenda. Evolua.<br><strong>Conquiste.</strong></h1>
+        <div class="legenda">
+          <span>Presenciais</span>
+          <span>On-line </span>
+          <span>On-line ao vivo</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="painel-informacoes view" id="informacoes" aria-hidden="true">
+      <div class="painel-info-cabecalho">
+        <p class="sobretitulo">VISÃO GERAL DA PLATAFORMA</p>
+        <h2>Visão geral da plataforma</h2>
+        <p>Acompanhamento dos cadastros e cursos disponíveis.</p>
+      </div>
+      <div class="indicadores-alunos">
+        <article class="indicador indicador-total">
+          <div class="grafico-circular" style="--progresso: 0%; --cor-grafico: #16b8dc;">
+            <div class="grafico-centro"><strong id="total-alunos">0</strong><span>alunos</span></div>
+          </div>
+          <span class="indicador-titulo">Alunos cadastrados</span>
+          <button class="botao-consultar" type="button" data-consultar="alunos">Consultar</button>
+        </article>
+        <article class="indicador indicador-ativos">
+          <div class="grafico-circular" style="--progresso: 0%; --cor-grafico: #31b889;">
+            <div class="grafico-centro"><strong id="total-professores">0</strong><span>professores</span></div>
+
+
+
+
+          </div>
+          <span class="indicador-titulo">Professores cadastrados</span>
+          <button class="botao-consultar" type="button" data-consultar="professores">Consultar</button>
+        </article>
+        <article class="indicador indicador-formados">
+          <div class="grafico-circular" style="--progresso: 0%; --cor-grafico: #8b78e6;">
+            <div class="grafico-centro"><strong id="total-cursos">0</strong><span>cursos</span></div>
+          </div>
+          <span class="indicador-titulo">Cursos cadastrados</span>
+          <button class="botao-consultar" type="button" data-consultar="cursos">Consultar</button>
+        </article>
+        <article class="indicador indicador-matriculas">
+          <div class="grafico-circular" style="--progresso: 0%; --cor-grafico: #e3a23b;">
+            <div class="grafico-centro"><strong id="total-matriculas">0</strong><span>matrículas</span></div>
+          </div>
+          <span class="indicador-titulo">Matrículas realizadas</span>
+          <button class="botao-consultar" type="button" data-consultar="matriculas">Consultar</button>
+        </article>
+      </div>
+
+      <div class="modal-consulta" id="modal-consulta" aria-hidden="true">
+        <div class="modal-consulta-conteudo" role="dialog" aria-modal="true" aria-labelledby="titulo-consulta">
+          <div class="modal-consulta-cabecalho">
+            <h3 id="titulo-consulta">Consultar registros</h3>
+            <button class="fechar-consulta" id="fechar-consulta" type="button" aria-label="Fechar">×</button>
+          </div>
+          <div class="conteudo-consulta" id="conteudo-consulta">
+            <p>Carregando registros...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cursos view" id="cursos" aria-hidden="true">
+      <div class="cursos-cabecalho">
+        <div>
+          <p class="sobretitulo">FORMAÇÃO E APRENDIZADO</p>
+          <h2 class="destaque">Cursos disponíveis</h2>
+        </div>
+      </div>
+
+      <div class="carrossel-cursos">
+        <button class="seta-cursos anterior" type="button" aria-label="Cursos anteriores">&#10094;</button>
+        <div class="grade-cursos faixa-cursos" id="catalogo-cursos">
+        </div>
+        <button class="seta-cursos proximo" type="button" aria-label="Próximos cursos">&#10095;</button>
+      </div>
+    </section>
+
+    <section class="cadastro view" id="cadastro" aria-hidden="true">
+      <div class="cadastro-cabecalho">
+        <p class="sobretitulo">FAÇA PARTE DA PLATAFORMA</p>
+        <h2>Cadastre-se</h2>
+        <p>Preencha seus dados para iniciar sua jornada de aprendizado.</p>
+      </div>
+
+      <form class="form-cadastro" id="form-cadastro">
+        <label for="tipo-usuario">Tipo de cadastro</label>
+        <select id="tipo-usuario" name="tipo" required>
+          <option value="aluno">Aluno</option>
+          <option value="professor">Professor</option>
+        </select>
+
+        <label for="nome-completo">Nome completo</label>
+        <input id="nome-completo" name="nome" type="text" placeholder="Digite seu nome" required>
+
+        <label for="email-cadastro">E-mail</label>
+        <div class="email-com-dominio">
+          <input id="email-cadastro" name="email" type="text" placeholder="Seu usuário" autocomplete="username" required>
+          <span>@plataforma.com</span>
+        </div>
+
+        <div id="campo-area-professor" class="campo-condicional" hidden>
+          <label for="disciplina-professor">Área de atuação</label>
+          <input id="disciplina-professor" name="area" type="text" placeholder="Ex.: Programação">
+          <label for="formacao-professor">Formação</label>
+          <input id="formacao-professor" name="formacao" type="text" placeholder="Ex.: Engenharia da Computação">
+        </div>
+
+        <label for="senha-cadastro">Senha</label>
+        <input id="senha-cadastro" name="senha" type="password" placeholder="Crie uma senha" required>
+
+        <button type="submit">Criar cadastro</button>
+      </form>
+    </section>
+
+    <section class="area-usuario view" id="area-aluno" aria-hidden="true">
+      <div class="area-cabecalho">
+        <p class="sobretitulo">ÁREA DO ALUNO</p>
+        <h2>Bem-vindo(a), <span id="nome-aluno-painel"></span></h2>
+        <p>Encontre os cursos disponíveis e acesse seus conteúdos.</p>
+      </div>
+      <section class="perfil-professor">
+        <h3 class="subtitulo-area">Meu cadastro</h3>
+        <form id="form-perfil-aluno">
+          <label for="perfil-aluno-nome">Nome</label>
+          <input id="perfil-aluno-nome" name="nome" type="text" maxlength="120" required>
+          <label for="perfil-aluno-email">E-mail</label>
+          <input id="perfil-aluno-email" name="email" type="email" maxlength="160" required>
+          <div class="acoes-form-curso">
+            <button type="submit" class="botao-primario">Salvar alterações</button>
+          </div>
+        </form>
+      </section>
+      <h3 class="subtitulo-area">Minhas matrículas</h3>
+      <div class="grade-cursos grade-matriculas-aluno" id="matriculas-do-aluno"></div>
+      <p class="mensagem-vazia" id="sem-matriculas-aluno">Você ainda não está matriculado em nenhum curso.</p>
+    </section>
+
+    <section class="area-usuario view" id="area-professor" aria-hidden="true">
+      <div class="area-cabecalho">
+        <p class="sobretitulo">ÁREA DO PROFESSOR</p>
+        <h2>Bem-vindo(a), <span id="nome-professor-painel"></span></h2>
+        <p>Gerencie os cursos cadastrados por você.</p>
+      </div>
+      <section class="perfil-professor">
+        <h3 class="subtitulo-area">Meu cadastro profissional</h3>
+        <form id="form-perfil-professor">
+          <label for="perfil-formacao">Formação</label>
+          <input id="perfil-formacao" name="formacao" type="text" maxlength="160" required>
+          <label for="perfil-area">Área de atuação</label>
+          <input id="perfil-area" name="disciplina" type="text" required>
+          <div class="acoes-form-curso">
+            <button type="submit" class="botao-primario">Salvar alterações</button>
+            <button type="button" class="botao-secundario" id="excluir-meu-cadastro">Excluir meu cadastro</button>
+          </div>
+        </form>
+      </section>
+      <div class="cabecalho-gerenciar">
+        <h3 class="subtitulo-area">Meus cursos</h3>
+        <button type="button" class="botao-primario" id="novo-curso-professor">+ Cadastrar curso</button>
+      </div>
+      <form class="form-curso-professor" id="form-curso-professor" hidden>
+        <input type="hidden" id="id-curso-edicao">
+        <label for="nome-curso-professor">Nome do curso</label>
+        <input id="nome-curso-professor" type="text" required>
+        <label for="descricao-curso-professor">Descrição</label>
+        <textarea id="descricao-curso-professor" rows="3" required></textarea>
+        <label for="duracao-curso-professor">Quantidade de horas</label>
+        <input id="duracao-curso-professor" type="number" min="1" placeholder="Ex.: 40" required>
+        <label for="professor-curso-automatico">Professor responsável</label>
+        <input id="professor-curso-automatico" type="text" readonly aria-readonly="true">
+        <div class="acoes-form-curso">
+          <button type="submit" class="botao-primario">Salvar curso</button>
+          <button type="button" class="botao-secundario" id="cancelar-curso">Cancelar</button>
+        </div>
+      </form>
+      <div class="grade-cursos" id="cursos-do-professor"></div>
+      <p class="mensagem-vazia" id="sem-cursos-professor">Você ainda não cadastrou cursos.</p>
+    </section>
+  </main>
+
+  <footer class="mensagem">
+    <span>PLATAFORMA<span class="marca-destaque">+</span></span>
+    <small>© 2026 Plataforma+. </small>
+  </footer>
+
+  <div class="fundo-modal" id="fundo-modal"></div>
+  <section class="painel-login" id="painel-login" aria-label="Acesso à plataforma" aria-hidden="true">
+    <button class="fechar-login" id="fechar-login" type="button" aria-label="Fechar">×</button>
+    <form id="form-login">
+      <label for="login">E-mail ou usuário</label>
+      <input id="login" name="login" type="text" autocomplete="username" required>
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+      <button class="entrar" type="submit">Entrar</button>
+      <a href="#">Esqueci minha senha</a>
+      <a href="#" id="link-cadastro-login">Cadastre-se</a>
+    </form>
+  </section>
+
+  <script src="index.js"></script>
+</body>
+</html>

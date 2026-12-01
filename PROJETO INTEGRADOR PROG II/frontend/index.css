@@ -1,0 +1,892 @@
+
+* { box-sizing: border-box; }
+:root {
+  --azul-escuro: #0c202b;
+  --azul-botao: #041c2e;
+  --azul-claro: #20b8d8;
+  --texto: #f5f8fb;
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Times New Roman', Times, serif, Helvetica, sans-serif;
+  color: #18384d;
+  background: #f4f7f9;
+}
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 98px;
+  padding: 0 4.8%;
+  background: var(--azul-escuro);
+  border-bottom: 1px solid rgba(255,255,255,.55);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #eaf6fb;
+  font-size: 25px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.marca-subtitulo {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-top: 3px;
+    color: var(--azul-claro);
+}
+.marca-destaque { color: var(--azul-claro); font-weight: 400; }
+.menu { display: flex; align-items: center; gap: 12px; height: 100%; }
+.menu a {
+  color: #f3f7fa; text-decoration: none;
+  padding: 18px 12px; font-size: 13px; white-space: nowrap;
+}
+.menu a:hover, .menu a.ativo { background: #496b7e; }
+.botao-acesso {
+  border: 0; 
+  background: #496b7e; color: white;
+  padding: 14px 23px; font-size: 16px;
+  white-space: nowrap; cursor: pointer;
+}
+.botao-acesso span { margin-left: 13px; }
+.banner {
+  min-height: 530px;
+  display: flex; align-items: center;
+  padding: 48px 6.7%;
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(0,20,42,.82), rgba(0,28,48,.30) 58%, rgba(0,18,38,.38)),
+    url("assets/banner-estudante.png") center 42% / cover no-repeat;
+}
+.banner-texto { color: var(--texto); max-width: 760px; }
+.chamada { font-size: 32px; line-height: 1.28; margin: 0 0 25px; }
+.chamada strong { font-weight: 700; }
+.banner h1 { font-size: clamp(40px, 5vw, 66px); line-height: 1.05; font-weight: 400; margin: 0 0 27px; }
+.banner h1 strong { font-weight: 700; }
+.legenda { display: flex; flex-wrap: wrap; gap: 17px; font-size: 18px; }
+.legenda span::before {
+  content: ""; display: inline-block;
+  width: 13px; height: 13px; margin-right: 7px;
+  background: #22b9d7;
+}
+.legenda span:nth-child(2)::before { background: #82bd21; }
+.legenda span:nth-child(3)::before { background: #f08b00; }
+.mensagem {
+  background: var(--azul-escuro); color: white;
+  padding: 62px 8.7%; font-size: 23px; line-height: 1.35;
+}
+.cursos {
+  padding: 55px 8.7% 70px;
+  background: var(--azul-escuro);
+  color: #f5f8fb;
+  scroll-margin-top: 98px;
+}
+.cursos-cabecalho {
+  display: flex; justify-content: space-between;
+  align-items: end; gap: 25px; margin-bottom: 25px;
+}
+.cursos-cabecalho > p { color: #d5e4eb; }
+.sobretitulo { color: #20b8d8; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; }
+.destaque { color: #f5f8fb; font-size: 30px; margin: 7px 0 0; }
+.grade-cursos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cartao-curso {
+  background: white; border: 1px solid #dce5eb;
+  border-top: 4px solid var(--azul-claro);
+  padding: 24px; min-height: 190px;
+}
+.numero { color: #169dbb; font-size: 13px; font-weight: 700; }
+.cartao-curso h3 { color: var(--azul-escuro); margin: 12px 0; font-size: 21px; }
+.cartao-curso p { color: #526775; line-height: 1.5; min-height: 45px; }
+.detalhe { color: #526775; font-size: 13px; font-weight: 700; }
+.titulo-lista { color: #f5f8fb; margin-top: 38px; }
+.lista { background: #dff2f6; padding: 14px 35px; }
+.lista li { margin: 9px 0; }
+.tabela-responsiva { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th { background: #174d68; color: white; text-align: left; padding: 13px; }
+td { border: 1px solid #d4dfe5; padding: 13px; }
+.fundo-modal {
+  display: none; position: fixed; inset: 0;
+  z-index: 10; background: rgba(0,12,24,.55);
+}
+.painel-login {
+  display: none; position: fixed; z-index: 11;
+  width: min(425px, calc(100% - 30px));
+  left: 50%; top: 50%; transform: translate(-50%,-50%);
+  padding: 38px; color: #243744;
+  background: rgba(244,248,250,.96);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+.painel-login.aberto, .fundo-modal.aberto { display: block; }
+.fechar-login {
+  position: absolute; right: 12px; top: 7px;
+  border: 0; background: transparent; color: #243744;
+  font-size: 27px; cursor: pointer;
+}
+.painel-login label { display: block; font-size: 13px; font-weight: 700; margin: 8px 0; }
+.painel-login input {
+  width: 100%; height: 45px; border: 0;
+  background: white; padding: 10px; margin-bottom: 22px;
+}
+.entrar {
+  width: 100%; height: 50px; border: 0; border-radius: 4px;
+  background: var(--azul-botao); color: white;
+  font-size: 17px; font-weight: 700; cursor: pointer;
+}
+.painel-login a { display: block; margin-top: 22px; color: #69757c; font-weight: 700; text-decoration: none; }
+@media (max-width: 1000px) {
+  .topo { flex-wrap: wrap; padding: 18px 5%; }
+  .menu { order: 3; width: 100%; overflow-x: auto; }
+  .menu a { padding: 12px 9px; }
+}
+@media (max-width: 700px) {
+  .banner { min-height: 420px; padding: 42px 6%; }
+  .chamada { font-size: 25px; }
+  .banner h1 { font-size: 42px; }
+  .mensagem,.cursos { padding-left: 6%; padding-right: 6%; }
+  .mensagem { font-size: 20px; }
+  .quebra { display: none; }
+  .grade-cursos { grid-template-columns: 1fr; }
+  .cursos-cabecalho { display: block; }
+  .cursos-cabecalho > p { color: #d5e4eb; }
+}
+
+
+/* Painel de informações: aparece ao clicar em INFORMAÇÕES */
+.painel-informacoes {
+  display: none;
+  scroll-margin-top: 98px;
+  padding: 52px 8.7% 58px;
+  background: var(--azul-escuro);
+  color: #f5f8fb;
+}
+.painel-informacoes.visivel { display: block; }
+.painel-info-cabecalho h2 {
+  margin: 7px 0 10px;
+  color: #f5f8fb;
+  font-size: 30px;
+}
+.painel-info-cabecalho > p:last-child {
+  margin: 0 0 26px;
+  color: #d5e4eb;
+}
+.indicadores-alunos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.indicador {
+  min-height: 245px;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  background: white;
+  border: 1px solid #dce5eb;
+  box-shadow: 0 3px 12px rgba(0,35,55,.05);
+}
+.grafico-circular {
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--cor-grafico) var(--progresso), #e5edf1 0);
+  transform: scale(.88);
+  transition: transform .75s ease, background 1.1s ease;
+}
+.painel-informacoes.visivel .grafico-circular {
+  transform: scale(1);
+}
+.grafico-centro {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(0deg);
+}
+.grafico-centro strong {
+  color: var(--azul-escuro);
+  font-size: 34px;
+  line-height: 1.1;
+}
+.grafico-centro span {
+  margin-top: 4px;
+  color: #71818b;
+  font-size: 12px;
+}
+.indicador-titulo {
+  color: #344f60;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+.aviso-dados { margin: 20px 0 0; color: #c2d4de; font-size: 13px; }
+@media (max-width: 700px) {
+  .painel-informacoes { padding: 38px 6%; }
+  .indicadores-alunos { grid-template-columns: 1fr; }
+}
+
+
+/* Abas: somente o conteúdo central é alternado. */
+.view { display: none; }
+.view.ativa { display: block; }
+.banner.view.ativa { display: flex; }
+
+/* Cadastro conforme a referência enviada. */
+.cadastro {
+  padding: 52px 5.4% 58px;
+  background: var(--azul-escuro);
+  color: #f5f8fb;
+}
+.cadastro-cabecalho .sobretitulo { margin-bottom: 14px; }
+.cadastro-cabecalho h2 {
+  margin: 0 0 18px;
+  color: #fff;
+  font-size: 36px;
+}
+.cadastro-cabecalho > p:last-child {
+  margin: 0 0 34px;
+  color: #f0f5f8;
+  font-size: 20px;
+}
+.form-cadastro {
+  width: min(775px, 100%);
+  padding: 34px 35px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-top: 5px solid var(--azul-claro);
+}
+.form-cadastro label {
+  margin: 0 0 9px;
+  color: #12364b;
+  font-weight: 700;
+}
+.form-cadastro input {
+  width: 100%;
+  height: 55px;
+  margin: 0 0 23px;
+  padding: 0 15px;
+  border: 1px solid #cbd8df;
+  border-radius: 3px;
+  color: #263d4b;
+  font: inherit;
+  font-size: 18px;
+}
+.form-cadastro button {
+  align-self: flex-start;
+  min-height: 56px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--azul-botao);
+  color: white;
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+@media (max-width: 700px) {
+  .cadastro { padding: 38px 6%; }
+  .cadastro-cabecalho h2 { font-size: 30px; }
+  .cadastro-cabecalho > p:last-child { font-size: 17px; }
+  .form-cadastro { padding: 26px 20px; }
+}
+
+
+/* Ajustes finais de layout: centro organizado e rodapé separado em todas as abas. */
+html, body {
+  min-height: 100%;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--azul-escuro);
+}
+main {
+  flex: 1 0 auto;
+  width: 100%;
+  background: var(--azul-escuro);
+  border-bottom: 1px solid rgba(255,255,255,.62);
+}
+.mensagem {
+  flex-shrink: 0;
+  border-top: 0;
+}
+
+/* Conteúdos internos alinhados e limitados à região central. */
+.cursos,
+.painel-informacoes {
+  width: 100%;
+  max-width: 1680px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(24px, 8.5vw, 150px);
+  padding-right: clamp(24px, 8.5vw, 150px);
+}
+.cadastro {
+  width: 100%;
+  padding: 48px 24px 56px;
+}
+.cadastro-cabecalho {
+  width: min(780px, 100%);
+  margin: 0 auto;
+}
+.form-cadastro {
+  width: min(780px, 100%);
+  margin: 0 auto;
+}
+.indicadores-alunos {
+  width: 100%;
+}
+.indicador {
+  min-width: 0;
+}
+
+/* Mantém a faixa inferior com o mesmo alinhamento visual da página inicial. */
+.mensagem {
+  width: 100%;
+  padding-left: max(24px, calc((100% - 1500px) / 2));
+  padding-right: max(24px, calc((100% - 1500px) / 2));
+}
+
+@media (max-width: 700px) {
+  .cursos,
+  .painel-informacoes {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+  .cadastro {
+    padding: 38px 6% 46px;
+  }
+  .cadastro-cabecalho,
+  .form-cadastro {
+    width: 100%;
+  }
+  .mensagem {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+}
+
+
+/* Cadastro compacto: centralizado e dimensionado para caber na tela. */
+.cadastro {
+  padding: 26px 24px 30px;
+}
+.cadastro-cabecalho {
+  width: min(560px, 100%);
+}
+.cadastro-cabecalho .sobretitulo {
+  margin-bottom: 8px;
+}
+.cadastro-cabecalho h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+.cadastro-cabecalho > p:last-child {
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+.form-cadastro {
+  width: min(560px, 100%);
+  padding: 20px 24px;
+  gap: 0;
+}
+.form-cadastro label {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+.form-cadastro input,
+.form-cadastro select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 42px;
+  margin: 0 0 12px;
+  padding: 0 11px;
+  border: 1px solid #cbd8df;
+  border-radius: 3px;
+  background: #fff;
+  color: #263d4b;
+  font: inherit;
+  font-size: 15px;
+}
+.form-cadastro button {
+  min-height: 43px;
+  margin-top: 2px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+.campo-condicional[hidden] {
+  display: none;
+}
+.campo-condicional {
+  display: flex;
+  flex-direction: column;
+}
+@media (max-height: 800px) and (min-width: 701px) {
+  .cadastro { padding-top: 18px; padding-bottom: 20px; }
+  .cadastro-cabecalho > p:last-child { margin-bottom: 12px; }
+  .form-cadastro { padding-top: 16px; padding-bottom: 16px; }
+  .form-cadastro input, .form-cadastro select { height: 38px; margin-bottom: 9px; }
+}
+@media (max-width: 700px) {
+  .cadastro { padding: 26px 6% 30px; }
+  .cadastro-cabecalho, .form-cadastro { width: 100%; }
+  .form-cadastro { padding: 20px 18px; }
+}
+
+
+/* Correção final da aba Cadastre-se: conteúdo compacto e centralizado. */
+.cadastro.view.ativa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 22px 20px 24px;
+  box-sizing: border-box;
+}
+.cadastro .cadastro-cabecalho,
+.cadastro .form-cadastro {
+  width: min(540px, 100%);
+  box-sizing: border-box;
+}
+.cadastro .cadastro-cabecalho {
+  margin: 0 auto 14px;
+}
+.cadastro .cadastro-cabecalho .sobretitulo {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+.cadastro .cadastro-cabecalho h2 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  line-height: 1.15;
+}
+.cadastro .cadastro-cabecalho > p:last-child {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.cadastro .form-cadastro {
+  margin: 0 auto;
+  padding: 17px 22px 18px;
+  border-top-width: 4px;
+}
+.cadastro .form-cadastro label {
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+.cadastro .form-cadastro input,
+.cadastro .form-cadastro select {
+  height: 38px;
+  margin: 0 0 9px;
+  padding: 0 10px;
+  font-size: 14px;
+}
+.cadastro .form-cadastro button {
+  min-height: 39px;
+  margin-top: 1px;
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .cadastro.view.ativa {
+    padding: 24px 6% 28px;
+  }
+  .cadastro .cadastro-cabecalho,
+  .cadastro .form-cadastro {
+    width: 100%;
+  }
+  .cadastro .form-cadastro {
+    padding: 17px 16px;
+  }
+}
+
+
+/* Rodapé compacto em todas as abas. */
+.mensagem {
+  min-height: 66px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-top: 1px solid rgba(255,255,255,.62);
+  font-size: 15px;
+  line-height: 1.3;
+}
+.mensagem > span {
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+.mensagem small {
+  color: #d5e4eb;
+  font-size: 12px;
+}
+@media (max-width: 700px) {
+  .mensagem {
+    min-height: 62px;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+}
+
+/* Cadastro com domínio institucional fixo e áreas separadas por perfil. */
+.email-com-dominio { display:flex; align-items:center; margin:0 0 23px; border:1px solid #cbd8df; border-radius:3px; background:#fff; }
+.email-com-dominio input { flex:1; min-width:0; margin:0; border:0; }
+.email-com-dominio span { padding:0 14px; color:#526775; white-space:nowrap; font-size:16px; }
+.campo-condicional { display:flex; flex-direction:column; }
+.campo-condicional[hidden], [hidden] { display:none !important; }
+.acoes-conta { display:flex; align-items:center; gap:10px; }
+.botao-sair { border:0px solid rgba(255,255,255,.55); background:#496b7e; color:#fff; padding:13px 18px; cursor:pointer; }
+.area-usuario { padding:52px clamp(24px,8.5vw,150px) 65px; background:var(--azul-escuro); color:#06080a; min-height:430px; }
+.area-cabecalho h2 { margin:8px 0 10px; color:#fff; font-size:32px; }
+.area-cabecalho > p:last-child { color:#d5e4eb; }
+.subtitulo-area { color:#fff; margin:32px 0 18px; }
+.cabecalho-gerenciar { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.botao-primario { border:0; border-radius:0px; padding:13px 20px; background:#20b8d8; color:#fff; font-weight:700; cursor:pointer; }
+.botao-secundario { border:1px solid #b8c9d3; border-radius:4px; padding:12px 18px; background:#fff; color:#24485c; cursor:pointer; }
+.form-curso-professor { width:min(780px,100%); margin:0 0 25px; padding:25px; display:flex; flex-direction:column; gap:9px; background:#fff; border-top:4px solid var(--azul-claro); color:#18384d; }
+.form-curso-professor[hidden] { display:none; }
+.form-curso-professor input,.form-curso-professor textarea,.form-curso-professor select { width:100%; margin:0 0 10px; padding:12px; border:1px solid #cbd8df; border-radius:3px; font:inherit; }
+.campos-curso { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.campos-curso > div { display:flex; flex-direction:column; }
+.acoes-form-curso,.acoes-curso { display:flex; gap:10px; margin-top:15px; }
+.acoes-curso button { border:1px solid #b8c9d3; border-radius:3px; padding:8px 14px; background:#f5f8fa; color:#173c52; cursor:pointer; }
+.acoes-curso button.excluir { color:#bd2735; }
+.autor-curso { color:#526775; font-size:13px; margin-bottom:0; }
+.mensagem-vazia { color:#d5e4eb; }
+@media(max-width:700px) {
+ .area-usuario { padding:38px 6%; }
+ .cabecalho-gerenciar { align-items:flex-start; flex-direction:column; }
+ .campos-curso { grid-template-columns:1fr; }
+ .email-com-dominio span { padding:0 8px; font-size:13px; }
+ .acoes-conta { gap:6px; }
+}
+.acessar-curso { margin-top:16px; }
+
+/* Correção de exibição das áreas após o login. */
+.area-usuario.view.ativa {
+  display: block;
+  min-height: 430px;
+}
+
+/* Catálogo horizontal de cursos com navegação por setas. */
+.carrossel-cursos {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+.faixa-cursos {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 2px 1px 12px;
+}
+.faixa-cursos::-webkit-scrollbar { display: none; }
+.faixa-cursos .cartao-curso {
+  flex: 0 0 calc((100% - 40px) / 3);
+  min-width: 260px;
+  scroll-snap-align: start;
+}
+.seta-cursos {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #20b8d8;
+  border-radius: 50%;
+  background: #20b8d8;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+.seta-cursos:hover { background: #159bb8; }
+.seta-cursos:disabled { opacity: .35; cursor: default; }
+@media (max-width: 700px) {
+  .carrossel-cursos { gap: 8px; }
+  .seta-cursos { flex-basis: 34px; width: 34px; height: 34px; }
+  .faixa-cursos .cartao-curso { flex-basis: 85%; min-width: 85%; }
+}
+#aba-minha-area {
+    text-transform: uppercase;
+}
+/* Matrículas: painel de alunos na área do professor e lista do aluno. */
+.painel-alunos-curso {
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #021320;
+  overflow-x: auto;
+}
+.painel-alunos-curso h4 { margin: 0 0 12px; color: #123b59; }
+.tabela-matriculas { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; }
+.tabela-matriculas th, .tabela-matriculas td {
+  padding: 9px 10px;
+  border: 1px solid #d7e1e8;
+  text-align: left;
+}
+.tabela-matriculas th { background: #eaf3f7; color: #123b59; }
+.acoes-curso { display: flex; flex-wrap: wrap; gap: 10px; }
+.acoes-curso button { cursor: pointer; }
+.acessar-curso:disabled { opacity: .55; cursor: not-allowed; 
+}
+
+
+/* Consultas do painel de informações */
+.indicadores-alunos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.botao-consultar {
+  min-width: 112px;
+  min-height: 38px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 3px;
+  background: #123b59;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.botao-consultar:hover { background: #087f9f; }
+.modal-consulta {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(3, 10, 22, .78);
+}
+.modal-consulta.aberto { display: flex; }
+.modal-consulta-conteudo {
+  width: min(1050px, 100%);
+  max-height: min(80vh, 760px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border-top: 5px solid #16b8dc;
+  box-shadow: 0 18px 60px rgba(0,0,0,.35);
+}
+.modal-consulta-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #dce5eb;
+}
+.modal-consulta-cabecalho h3 {
+  margin: 0;
+  color: #12364b;
+  font-size: 22px;
+}
+.fechar-consulta {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: #12364b;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+.conteudo-consulta { padding: 20px 24px 24px; overflow: auto; color: #243b49; }
+.tabela-consulta-wrapper { width: 100%; overflow-x: auto; }
+.tabela-consulta { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabela-consulta th, .tabela-consulta td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e1e8ed;
+  text-align: left;
+  vertical-align: top;
+}
+.tabela-consulta th { background: #eaf3f7; color: #123b59; white-space: nowrap; }
+.tabela-consulta td { color: #344f60; }
+.tabela-consulta tr:hover td { background: #f7fafb; }
+.consulta-vazia, .consulta-erro { margin: 8px 0; padding: 14px; }
+.consulta-erro { color: #a12626; background: #fff1f1; }
+@media (max-width: 1050px) {
+  .indicadores-alunos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .indicadores-alunos { grid-template-columns: 1fr; }
+  .modal-consulta { padding: 12px; }
+  .modal-consulta-cabecalho, .conteudo-consulta { padding-left: 16px; padding-right: 16px; }
+}
+
+
+/* Estado da matrícula exibido no próprio card do curso do aluno. */
+.acoes-aluno-curso {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.estado-matricula {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  margin: 0 !important;
+  padding: 0 14px;
+  border-left: 3px solid #31b889;
+  background: #eaf7f1;
+  color: #176b4b !important;
+  font-weight: 700;
+  font-size: 14px;
+}
+.acoes-aluno-curso .acessar-curso { margin-top: 0; }
+
+
+/* Cards da área do aluno: somente matrículas realizadas. */
+.grade-matriculas-aluno {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.cartao-matricula {
+  min-width: 0;
+  background: #fff;
+  border-top: 4px solid var(--azul-claro);
+  padding: 24px;
+}
+.cartao-matricula h3 { margin: 12px 0; }
+.cartao-matricula .autor-curso { margin: 0 0 24px; }
+.cartao-matricula .detalhe { margin: 0 0 18px; }
+.acoes-matricula {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.acoes-matricula button {
+  min-height: 40px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 2px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.acoes-matricula .botao-primario {
+  background: #20b8d8;
+  color: #fff;
+}
+.botao-excluir-matricula {
+  background: #f3e9e9;
+  color: #9f2630;
+  border: 1px solid #d8b8bb !important;
+}
+.acoes-matricula button:disabled { opacity: .55; cursor: wait; }
+
+/* Organização visual da área do professor */
+#area-professor { color: #020406; }
+#area-professor .area-cabecalho { margin-bottom: 34px; }
+#area-professor .perfil-professor {
+  width: min(900px, 100%); margin: 0 0 34px; padding: 22px 24px 24px;
+  background: rgba(255,255,255,.045); border: 1px solid rgba(208,231,240,.18);
+  border-left: 4px solid var(--azul-claro);
+}
+#area-professor .perfil-professor .subtitulo-area { margin: 0 0 20px; }
+#area-professor #form-perfil-professor {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 9px 18px; align-items: end;
+}
+#area-professor #form-perfil-professor label {
+  display: block; margin: 0 0 7px; color: #20b8d8; font-size: 14px; font-weight: 600;
+}
+#area-professor #form-perfil-professor input {
+  display: block; width: 100%; min-width: 0; height: 44px; margin: 0; padding: 10px 12px;
+  border: 1px solid #547080; border-radius: 3px; background: #f8fbfd; color: #17384b; font: inherit;
+}
+#area-professor #form-perfil-professor .acoes-form-curso {
+  grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap;
+  gap: 12px; margin-top: 10px;
+}
+#area-professor #form-perfil-professor button { min-height: 44px; padding: 11px 20px; }
+#area-professor .cabecalho-gerenciar {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 0 0 20px;
+}
+#area-professor .cabecalho-gerenciar .subtitulo-area { margin: 0; }
+#area-professor #cursos-do-professor {
+  grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; align-items: stretch;
+}
+#area-professor #cursos-do-professor .cartao-curso {
+  display: flex; flex-direction: column; min-width: 0; min-height: 250px;
+}
+#area-professor #cursos-do-professor .cartao-curso .acoes-curso { margin-top: auto; padding-top: 18px; }
+#area-professor #form-curso-professor { margin: 0 0 24px; }
+@media (max-width: 1050px) {
+  #area-professor #cursos-do-professor { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  #area-professor .perfil-professor { padding: 18px; }
+  #area-professor #form-perfil-professor { grid-template-columns: 1fr; }
+  #area-professor #form-perfil-professor .acoes-form-curso { grid-column: 1; }
+  #area-professor .cabecalho-gerenciar { align-items: flex-start; flex-direction: column; }
+  #area-professor #cursos-do-professor { grid-template-columns: 1fr; }
+}
+
+
+/* Perfil do aluno: mesmo painel e mesma disposição visual do professor. */
+#area-aluno { color: #020406; }
+#area-aluno .area-cabecalho { margin-bottom: 34px; }
+#area-aluno .perfil-professor {
+  width: min(900px, 100%); margin: 0 0 34px; padding: 22px 24px 24px;
+  background: rgba(255,255,255,.045); border: 1px solid rgba(208,231,240,.18);
+  border-left: 4px solid var(--azul-claro);
+}
+#area-aluno .perfil-professor .subtitulo-area { margin: 0 0 20px; }
+#area-aluno #form-perfil-aluno {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 9px 18px; align-items: end;
+}
+#area-aluno #form-perfil-aluno label {
+  display: block; margin: 0 0 7px; color: #20b8d8; font-size: 14px; font-weight: 600;
+}
+#area-aluno #form-perfil-aluno input {
+  display: block; width: 100%; min-width: 0; height: 44px; margin: 0; padding: 10px 12px;
+  border: 1px solid #547080; border-radius: 3px; background: #f8fbfd; color: #17384b; font: inherit;
+}
+#area-aluno #form-perfil-aluno .acoes-form-curso {
+  grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap;
+  gap: 12px; margin-top: 10px;
+}
+#area-aluno #form-perfil-aluno button { min-height: 44px; padding: 11px 20px; }
+@media (max-width: 700px) {
+  #area-aluno .perfil-professor { padding: 18px; }
+  #area-aluno #form-perfil-aluno { grid-template-columns: 1fr; }
+  #area-aluno #form-perfil-aluno .acoes-form-curso { grid-column: 1; }
+}
